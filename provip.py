@@ -3498,12 +3498,15 @@ def run_bot():
     if BOT_TOKEN.strip() in ("", "DAN_TOKEN_BOT_CUA_BAN_VAO_DAY"):
         print("Chua dien BOT_TOKEN! Mo file, dien token bot (lay tu @BotFather) vao BOT_TOKEN.")
         return
+        print("Dang khoi dong bot...", flush=True)
     ok, _lock_handle = _acquire_single_instance()
     if not ok:
+        print("Loi: Khong lay duoc khoa bot!", flush=True)
         return
+    print("Da qua buoc kiem tra chay trung.", flush=True)
     me = tg("getMe")
     uname = (me.get("result") or {}).get("username", "?")
-    print(f"Bot dang chay: @{uname}  (Ctrl+C de tat)")
+        print(f"Bot dang chay: @{uname}", flush=True)
     try:
         tg("deleteWebhook", drop_pending_updates=False)
     except Exception:
