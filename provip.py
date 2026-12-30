@@ -3506,7 +3506,7 @@ def run_bot():
     print("Da qua buoc kiem tra chay trung.", flush=True)
     me = tg("getMe")
     uname = (me.get("result") or {}).get("username", "?")
-        print(f"Bot dang chay: @{uname}", flush=True)
+    print(f"Bot dang chay: @{uname}", flush=True)
     try:
         tg("deleteWebhook", drop_pending_updates=False)
     except Exception:
