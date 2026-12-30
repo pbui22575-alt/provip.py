@@ -3542,5 +3542,5 @@ threading.Thread(target=web_server, daemon=True).start()
 if __name__ == "__main__":
     try:
         run_bot()
-    except:
-        pass
+    except Exception:
+        traceback.print_exc()
