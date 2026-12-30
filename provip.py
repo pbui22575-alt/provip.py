@@ -2468,7 +2468,7 @@ def main():
 #  (tạo bot bằng @BotFather -> /newbot -> copy token dán vào giữa 2 dấu ngoặc kép)
 # =====================================================================
 
-BOT_TOKEN = ""
+BOT_TOKEN = __import__("os").getenv("BOT_TOKEN", "").strip()
 
 # =====================================================================
 #  MÃ KÍCH HOẠT QUẢN TRỊ (CÁCH DUY NHẤT ĐỂ VÀO QUYỀN ADMIN)
