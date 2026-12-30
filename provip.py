@@ -3486,7 +3486,8 @@ def _get_updates(offset):
                     print("[!] Telegram bao dang co tien trinh khac cung chay bot nay "
                           "(getUpdates conflict). Tat bot cu di chi giu 1 ban.")
         return j.get("result", [])
-    except Exception:
+        except Exception as e:
+        print("Loi getUpdates:", type(e).__name__, flush=True)
         time.sleep(2)
         return []
 
