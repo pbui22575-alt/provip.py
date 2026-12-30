@@ -3504,7 +3504,9 @@ def run_bot():
         print("Loi: Khong lay duoc khoa bot!", flush=True)
         return
     print("Da qua buoc kiem tra chay trung.", flush=True)
-    me = tg("getMe")
+        me = tg("getMe")
+    print("GetMe OK:", me.get("ok"), flush=True)
+    print("Loi Telegram:", me.get("description", ""), flush=True)
     uname = (me.get("result") or {}).get("username", "?")
     print(f"Bot dang chay: @{uname}", flush=True)
     try:
