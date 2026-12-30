@@ -3477,16 +3477,17 @@ def _get_updates(offset):
             timeout=40,
         )
         j = r.json()
+
         if j.get("ok") is False:
             desc = str(j.get("description", ""))
             if "409" in desc or "conflict" in desc.lower() or "terminated by other" in desc.lower():
                 now = time.time()
                 if now - _LAST_CONFLICT_WARN[0] > 60:
                     _LAST_CONFLICT_WARN[0] = now
-                    print("[!] Telegram bao dang co tien trinh khac cung chay bot nay "
-                          "(getUpdates conflict). Tat bot cu di chi giu 1 ban.")
+                    print("[!] Bot dang chay o noi khac.", flush=True)
+
         return j.get("result", [])
-                return j.get("result", [])
+
     except Exception as e:
         print("Loi getUpdates:", type(e).__name__, flush=True)
         time.sleep(2)
